@@ -27,4 +27,15 @@ public interface IEmployeeRepository
         CancellationToken ct = default);
 
     void Update(Employee employee);
+
+    Task<bool> DepartmentExistsAsync(
+        Guid departmentId,
+        int entrepriseId,
+        CancellationToken ct = default);
+
+    Task<bool> PositionBelongsToDepartmentAsync(
+        Guid positionId,
+        Guid departmentId,
+        int entrepriseId,
+        CancellationToken ct = default);
 }

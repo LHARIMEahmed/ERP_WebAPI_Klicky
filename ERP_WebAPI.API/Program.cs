@@ -17,6 +17,8 @@ using ERP_WebAPI.Infrastructure.Repositories.HR;
 using ERP_WebAPI.Application.Abstractions.HR;
 using ERP_WebAPI.Application.Services.HR;
 using ERP_WebAPI.Application.Abstractions;
+using System.Text.Json;
+using ERP_WebAPI.Application.Exceptions;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -88,6 +90,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -97,6 +100,42 @@ using (var scope = app.Services.CreateScope())
 
     await seeder.SeedAsync();
 }
+
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        var exception = context.Features
+            .Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()
+            ?.Error;
+
+        context.Response.ContentType = "application/json";
+
+        if (exception is BusinessException businessException)
+        {
+            context.Response.StatusCode = businessException.StatusCode;
+
+            await context.Response.WriteAsync(
+                JsonSerializer.Serialize(new
+                {
+                    status = businessException.StatusCode,
+                    message = businessException.Message
+                }));
+
+            return;
+        }
+
+        context.Response.StatusCode =
+            StatusCodes.Status500InternalServerError;
+
+        await context.Response.WriteAsync(
+            JsonSerializer.Serialize(new
+            {
+                status = 500,
+                message = "An unexpected error occurred."
+            }));
+    });
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

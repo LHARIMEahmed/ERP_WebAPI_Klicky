@@ -14,6 +14,7 @@ public class EmployeeRepository
     {
     }
 
+
     public async Task<bool> ExistsByEmailAsync(
         string email,
         int entrepriseId,
@@ -30,5 +31,22 @@ public class EmployeeRepository
     {
         return await Query(entrepriseId)
             .AnyAsync(e => e.CIN == cin.Trim(), ct);
+    }
+    public async Task<bool> DepartmentExistsAsync(Guid departmentId, int entrepriseId, CancellationToken ct = default)
+    {
+        return await _context.Set<Departement>()
+            .AnyAsync(d =>
+                d.Id == departmentId &&
+                d.EntrepriseId == entrepriseId, ct);
+    }
+
+
+    public async Task<bool> PositionBelongsToDepartmentAsync(Guid positionId, Guid departmentId, int entrepriseId, CancellationToken ct = default)
+    {
+        return await _context.Set<Position>()
+            .AnyAsync(p =>
+                p.Id == positionId &&
+                p.EntrepriseId == entrepriseId &&
+                p.DepartementId == departmentId, ct);
     }
 }
