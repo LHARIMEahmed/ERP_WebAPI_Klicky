@@ -61,8 +61,6 @@ SQL Server
 
 L'identifiant `EntrepriseId` de l'utilisateur authentifié est récupéré à partir du contexte utilisateur courant. Il permet de rattacher la création de l'employé à la bonne entreprise et de vérifier les entités associées.
 
-**Capture d'écran :** `screenshots/01-project-architecture.png`
-
 ## 3. Problème initial
 
 Lors des tests de l'endpoint de création d'un employé, j'ai reproduit un problème lié aux références entre entreprises.
@@ -82,7 +80,7 @@ An error occurred while saving the entity changes.
 
 Le problème ne constituait donc pas une faille d'isolation entre entreprises démontrée. Il s'agissait d'un problème de validation au niveau applicatif et de gestion des exceptions.
 
-**Capture d'écran :** `screenshots/before-fix-http-500.png`
+![Erreur HTTP 500 avant correction](./screenshots/before-fix-http-500.png)
 
 ## 4. Analyse assistée par l'IA
 
@@ -101,8 +99,9 @@ Il ne faut pas introduire de nouveaux services ou de nouvelles couches inutileme
 Cette contextualisation permettait de garder les propositions de Codex cohérentes avec l'état réel du projet et d'éviter une refonte disproportionnée.
 
 
-**Capture d'écran :** `screenshots/codex-prompt-1.png`
-**Capture d'écran :** `screenshots/codex-prompt-2.png`
+![Premier prompt fourni à Codex](./screenshots/codex-prompt-1.png)
+
+![Deuxième prompt fourni à Codex](./screenshots/codex-prompt-2.png)
 
 4.2 Analyse et proposition initiale
 
@@ -128,7 +127,7 @@ Dans un scénario nominal, avec un projet arrivé à maturité, je suis conscien
 
 L'objectif était donc de trouver un équilibre entre la qualité de la correction, la cohérence avec l'architecture existante et le délai de livraison de la démonstration.
 
-**Capture d'écran :** `screenshots/codex-analysis.png`
+![Analyse et suggestions de Codex](./screenshots/codex-analysis.png)
 
 ## 5. Solution implémentée
 
@@ -182,7 +181,7 @@ Résultat attendu :
 
 **Résultat obtenu :** HTTP 400 Bad Request.
 
-**Capture d'écran :** `screenshots/department-validation-400.png`
+![Validation du département - HTTP 400](./screenshots/department-validation-400.png)
 
 ### Test B – Poste appartenant à une autre entreprise ou à un autre département
 
@@ -200,7 +199,7 @@ Résultat attendu :
 
 **Résultat obtenu :** HTTP 400 Bad Request.
 
-**Capture d'écran :** `screenshots/position-validation-400.png`
+![Validation du poste - HTTP 400](./screenshots/position-validation-400.png)
 
 ### Test C – Création valide d'un employé
 
@@ -213,7 +212,7 @@ L'employé doit être créé et rattaché à l'entreprise de l'utilisateur authe
 
 **Résultat obtenu :** HTTP 201 Created.
 
-**Capture d'écran :** `screenshots/valid-employee-creation-201.png`
+![Création valide d'un employé - HTTP 201](./screenshots/valid-employee-creation-201.png)
 
 ## 7. Tests unitaires
 
@@ -233,7 +232,7 @@ Exécution des tests :
 dotnet test tests/ERP_WebAPI.Tests/ERP_WebAPI.Tests.csproj
 ```
 
-**Résultat :** [Insérer le résultat final de l'exécution des tests.]
+![Résultat des tests unitaires](./screenshots/unit-tests-passed.png)
 
 **Capture d'écran :** `screenshots/unit-tests-passed.png`
 
@@ -256,7 +255,7 @@ Principaux fichiers concernés :
 
 L'implémentation conserve les contraintes existantes dans la base de données et ajoute des validations au niveau applicatif avant la persistance.
 
-**Capture d'écran :** `screenshots/git-status.png`
+![Revue des modifications Git](./screenshots/git-status.png)
 
 ## 9. Points clés à retenir
 
