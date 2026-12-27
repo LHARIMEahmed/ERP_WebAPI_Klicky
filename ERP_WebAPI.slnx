@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ERP_WebAPI.API/ERP_WebAPI.API.csproj" />
+  <Project Path="ERP_WebAPI.Application/ERP_WebAPI.Application.csproj" />
+  <Project Path="ERP_WebAPI.Domain/ERP_WebAPI.Domain.csproj" />
+  <Project Path="ERP_WebAPI.Infrastructure/ERP_WebAPI.Infrastructure.csproj" />
+</Solution>

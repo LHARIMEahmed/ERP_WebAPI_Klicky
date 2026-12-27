@@ -1,0 +1,6 @@
+@ERP_WebAPI.API_HostAddress = http://localhost:5192
+
+GET {{ERP_WebAPI.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
