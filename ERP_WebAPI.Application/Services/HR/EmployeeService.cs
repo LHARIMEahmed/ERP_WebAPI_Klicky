@@ -3,6 +3,7 @@ using ERP_WebAPI.Application.Abstractions;
 using ERP_WebAPI.Application.Abstractions.HR;
 using ERP_WebAPI.Application.Abstractions.Identity;
 using ERP_WebAPI.Application.DTOs.HR;
+using ERP_WebAPI.Application.Exceptions;
 using ERP_WebAPI.Domain.Abstraction.HR;
 using ERP_WebAPI.Domain.Entites.HR;
 using ERP_WebAPI.Domain.Enums.HREnums;
@@ -79,6 +80,20 @@ public class EmployeeService : IEmployeeService
         if (request.HireDate.Date > DateTime.UtcNow.Date)
             throw new InvalidOperationException(
                 "Hire date cannot be in the future.");
+
+        if (!await _repository.DepartmentExistsAsync(
+            request.DepartmentId, entrepriseId, ct))
+        {
+            throw new BusinessException(
+                "Selected department does not exist in your company.");
+        }
+
+        if (!await _repository.PositionBelongsToDepartmentAsync(
+            request.PositionId, request.DepartmentId, entrepriseId, ct))
+        {
+            throw new BusinessException(
+                "Selected position does not belong to the selected department.");
+        }
 
         var now = DateTime.UtcNow;
 

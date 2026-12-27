@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/ERP_WebAPI.Tests/ERP_WebAPI.Tests.csproj" />
+  </Folder>
   <Project Path="ERP_WebAPI.API/ERP_WebAPI.API.csproj" />
   <Project Path="ERP_WebAPI.Application/ERP_WebAPI.Application.csproj" />
   <Project Path="ERP_WebAPI.Domain/ERP_WebAPI.Domain.csproj" />
