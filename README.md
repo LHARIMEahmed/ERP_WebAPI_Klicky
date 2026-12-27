@@ -45,6 +45,7 @@ ERP_WebAPI/
 │
 ├── ERP_WebAPI.Infrastructure/
 │   ├── Persistence/
+|   ├── Identity/
 │   └── Repositories/
 │
 ├── tests/
