@@ -12,6 +12,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography;
 using Microsoft.OpenApi;
+using ERP_WebAPI.Domain.Abstraction.HR;
+using ERP_WebAPI.Infrastructure.Repositories.HR;
+using ERP_WebAPI.Application.Abstractions.HR;
+using ERP_WebAPI.Application.Services.HR;
+using ERP_WebAPI.Application.Abstractions;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -46,6 +51,10 @@ builder.Services.AddSwaggerGen(options =>
 });
 builder.Services.AddScoped<InitialDataSeeder>();
 builder.Services.AddScoped<IIdentityService,IdentityService>();
+builder.Services.AddScoped<ICurrentUserService,CurrentUserService>();
+builder.Services.AddScoped<IEmployeeRepository,EmployeeRepository>();
+builder.Services.AddScoped<IEmployeeService,EmployeeService>();
+builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
 builder.Services.Configure<JWTSettings>(
     builder.Configuration.GetSection("JWT"));
 
